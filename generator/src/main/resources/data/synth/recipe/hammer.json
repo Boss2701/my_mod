@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "IRI",
+  " S "
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "R": "minecraft:redstone",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "synth:hammer",
+  "count": 1
+ }
+}

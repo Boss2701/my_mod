@@ -1,5 +1,8 @@
 package ru.boss2701.synth;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.SwingAnimationType;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
@@ -59,6 +62,10 @@ public final class SynthMod {
     public static final RegistryObject<Item> GLIDER_ITEM = ITEMS.register("glider",
             () -> new GliderItem(new Item.Properties().setId(ITEMS.key("glider")).stacksTo(1)));
 
+    public static final RegistryObject<Item> HAMMER = ITEMS.register("hammer",
+            () -> new HammerItem(new Item.Properties().setId(ITEMS.key("hammer")).durability(300)
+                    .component(DataComponents.SWING_ANIMATION, new SwingAnimation(SwingAnimationType.WHACK, 10))));
+
     public static final RegistryObject<Item> SYNTH_ITEM = ITEMS.register("synth",
             () -> new BlockItem(BASE.get(), new Item.Properties().setId(ITEMS.key("synth")).useBlockDescriptionPrefix()));
     public static final RegistryObject<Item> BATTERY = ITEMS.register("battery",
@@ -92,6 +99,7 @@ public final class SynthMod {
             event.accept(BATTERY.get());
             event.accept(PANEL_ITEM.get());
             event.accept(GLIDER_ITEM.get());
+            event.accept(HAMMER.get());
         }
     }
 }
