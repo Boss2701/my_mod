@@ -5,6 +5,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -40,6 +41,8 @@ public final class TechClient {
         if (player != null && player.getVehicle() instanceof Glider) {
             if (previous == null) {
                 previous = mc.options.getCameraType();
+                // вместо ванильной подсказки «Shift - спешиться», здесь Shift это нитро
+                player.sendOverlayMessage(Component.translatable("message.synth.controls"));
             }
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         } else if (previous != null) {
