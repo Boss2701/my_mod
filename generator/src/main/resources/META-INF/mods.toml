@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="synth"
-version="4.3.0"
+version="4.4.0"
 displayName="Технологии"
 authors="Boss2701"
 description='''Синтезатор железа, батарея, электрощиток и глайдер.'''
