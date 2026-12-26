@@ -1,0 +1,10 @@
+{
+ "entity.hollow.girl": "Girl",
+ "entity.hollow.monster": "The Hollow",
+ "item.hollow.bedrock_blade": "Bedrock Blade",
+ "item.hollow.girl_spawn_egg": "Girl Spawn Egg",
+ "item.hollow.monster_spawn_egg": "Hollow Spawn Egg",
+ "message.hollow.help1": "<Girl> Please... help me...",
+ "message.hollow.help2": "<Girl> There is something inside...",
+ "message.hollow.help3": "<Girl> DON'T LOOK!"
+}

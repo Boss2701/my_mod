@@ -1,0 +1,10 @@
+{
+ "entity.hollow.girl": "Девушка",
+ "entity.hollow.monster": "Пустотелая",
+ "item.hollow.bedrock_blade": "Клинок из бедрока",
+ "item.hollow.girl_spawn_egg": "Яйцо призыва девушки",
+ "item.hollow.monster_spawn_egg": "Яйцо призыва Пустотелой",
+ "message.hollow.help1": "<Девушка> Пожалуйста... помоги мне...",
+ "message.hollow.help2": "<Девушка> Внутри что-то есть...",
+ "message.hollow.help3": "<Девушка> НЕ СМОТРИ!"
+}
