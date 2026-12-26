@@ -1,6 +1,7 @@
 package ru.boss2701.synth;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -11,7 +12,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -44,6 +44,8 @@ public class Glider extends Mob {
     /** скорость полёта с бегом в креативе, блоков за тик */
     private static final double SPEED = 1.08;
     private static final double NITRO_FACTOR = 1.5;
+    /** клавиши локального игрока; задаётся клиентом */
+    static java.util.function.Supplier<Input> clientInput = () -> Input.EMPTY;
 
     public Glider(EntityType<? extends Mob> type, Level level) {
         super(type, level);
@@ -66,7 +68,8 @@ public class Glider extends Mob {
                 || !(event.getEntityMounting() instanceof Player player)) {
             return false;
         }
-        boolean landed = glider.landed() && glider.getDeltaMovement().horizontalDistance() < 0.08;
+        boolean landed = glider.landed()
+                && !(player instanceof ServerPlayer rider && moving(rider.getLastClientInput()));
         return player.isAlive() && glider.isAlive() && !glider.isRemoved() && !landed;
     }
 
@@ -119,9 +122,31 @@ public class Glider extends Mob {
         return false;
     }
 
+    /** Управляет наездник: движение считает его клиент, как у лошади - без задержек. */
     @Override
     public LivingEntity getControllingPassenger() {
-        return null;
+        return getFirstPassenger() instanceof Player player ? player : null;
+    }
+
+    /** без полоски жизней на экране */
+    @Override
+    public boolean showVehicleHealth() {
+        return false;
+    }
+
+    /** игрок на доске стоит, а не сидит */
+    @Override
+    public boolean shouldRiderSit() {
+        return false;
+    }
+
+    @Override
+    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    public void setCharge(int percent) {
+        entityData.set(ENERGY, percent * TICKS_PER_PERCENT);
     }
 
     private ItemStack battery() {
@@ -136,7 +161,7 @@ public class Glider extends Mob {
         if (held.is(SynthMod.BATTERY.get())) {
             if (!level().isClientSide()) {
                 ItemStack old = percent() >= 0 ? battery() : ItemStack.EMPTY;
-                entityData.set(ENERGY, BatteryItem.charge(held) * TICKS_PER_PERCENT);
+                setCharge(BatteryItem.charge(held));
                 held.shrink(1);
                 if (!old.isEmpty()) {
                     player.getInventory().placeItemBackInInventory(old);
@@ -148,6 +173,9 @@ public class Glider extends Mob {
         if (getPassengers().isEmpty()) {
             if (!level().isClientSide()) {
                 player.startRiding(this);
+                if (percent() <= 0 && player instanceof ServerPlayer rider) {
+                    rider.sendOverlayMessage(Component.translatable("message.synth.no_battery"));
+                }
             }
             return InteractionResult.SUCCESS;
         }
@@ -171,41 +199,50 @@ public class Glider extends Mob {
         return true;
     }
 
-    @Override
-    public void travel(Vec3 input) {
-        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+    private static boolean moving(Input keys) {
+        return keys.forward() != keys.backward() || keys.left() != keys.right();
     }
 
     @Override
-    protected void customServerAiStep(ServerLevel level) {
-        super.customServerAiStep(level);
-        Entity rider = getFirstPassenger();
-        int energy = entityData.get(ENERGY);
-        int nitro = nitro();
-        Vec3 old = getDeltaMovement();
+    public void travel(Vec3 unused) {
         Vec3 target = new Vec3(0, -0.08, 0);
         double response = 0.15;
-        boolean boost = false;
+        if (getControllingPassenger() instanceof Player player && level().isClientSide()) {
+            setYRot(player.getYRot());
+            yRotO = getYRot();
+            setYBodyRot(player.getYRot());
+            setYHeadRot(player.getYRot());
+            Input keys = clientInput.get();
+            if (entityData.get(ENERGY) > 0) {
+                double forward = (keys.forward() ? 1 : 0) - (keys.backward() ? 1 : 0);
+                double side = (keys.left() ? 1 : 0) - (keys.right() ? 1 : 0);
+                double yaw = Math.toRadians(player.getYRot());
+                Vec3 dir = new Vec3(-Math.sin(yaw) * forward + Math.cos(yaw) * side, 0,
+                        Math.cos(yaw) * forward + Math.sin(yaw) * side);
+                double speed = SPEED * (keys.shift() && nitro() > 0 ? NITRO_FACTOR : 1.0);
+                Vec3 flat = moving(keys) ? dir.normalize().scale(speed) : Vec3.ZERO;
+                double vy = keys.jump() ? 0.45 : keys.sprint() ? -0.45 : 0.0;
+                target = new Vec3(flat.x, vy, flat.z);
+            }
+        }
+        setDeltaMovement(getDeltaMovement().add(target.subtract(getDeltaMovement()).scale(response)));
+        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+    }
 
-        if (rider instanceof ServerPlayer player) {
+    /** Батарея и нитро считаются на сервере. */
+    private void serverTick() {
+        int energy = entityData.get(ENERGY);
+        int nitro = nitro();
+        boolean boost = false;
+        if (getFirstPassenger() instanceof ServerPlayer player) {
             player.resetFallDistance();
             setYRot(player.getYRot());
             setYBodyRot(player.getYRot());
             setYHeadRot(player.getYRot());
             Input keys = player.getLastClientInput();
-            double forward = (keys.forward() ? 1 : 0) - (keys.backward() ? 1 : 0);
-            double side = (keys.left() ? 1 : 0) - (keys.right() ? 1 : 0);
-            boolean moving = forward != 0 || side != 0;
             if (energy > 0) {
-                double yaw = Math.toRadians(player.getYRot());
-                Vec3 dir = new Vec3(-Math.sin(yaw) * forward + Math.cos(yaw) * side, 0,
-                        Math.cos(yaw) * forward + Math.sin(yaw) * side);
-                boost = keys.shift() && moving && nitro > 0;
-                double speed = SPEED * (boost ? NITRO_FACTOR : 1.0);
-                double vy = keys.jump() ? 0.45 : keys.sprint() ? -0.45 : 0.0;
-                Vec3 flat = moving ? dir.normalize().scale(speed) : Vec3.ZERO;
-                target = new Vec3(flat.x, vy, flat.z);
-                if (!landed() || moving || vy > 0) {
+                boost = keys.shift() && moving(keys) && nitro > 0;
+                if (!landed() || moving(keys) || keys.jump()) {
                     entityData.set(ENERGY, Math.max(0, energy - (boost ? 2 : 1)));
                 }
             }
@@ -216,12 +253,14 @@ public class Glider extends Mob {
             entityData.set(NITRO, nitro + 1);
         }
         entityData.set(BOOST, boost);
-        setDeltaMovement(old.add(target.subtract(old).scale(response)));
     }
 
     @Override
     public void tick() {
         super.tick();
+        if (!level().isClientSide()) {
+            serverTick();
+        }
         if (level().isClientSide() && isBoosting()) {
             double yaw = Math.toRadians(getYRot());
             double bx = Math.sin(yaw);
@@ -230,7 +269,7 @@ public class Glider extends Mob {
                 double side = (i % 2 == 0 ? 0.3 : -0.3);
                 double back = 1.0 + random.nextDouble() * 0.6;
                 level().addParticle(ParticleTypes.SOUL_FIRE_FLAME,
-                        getX() + bx * back + Math.cos(yaw) * side, getY() + 0.2,
+                        getX() + bx * back + Math.cos(yaw) * side, getY() + 0.3,
                         getZ() + bz * back + Math.sin(yaw) * side, bx * 0.15, 0.0, bz * 0.15);
             }
         }

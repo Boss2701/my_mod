@@ -14,5 +14,6 @@
  "item.synth.glider": "Glider",
  "entity.synth.glider": "Glider",
  "message.synth.power_on": "Power restored",
- "message.synth.power_off": "Power off"
+ "message.synth.power_off": "Power off",
+ "message.synth.no_battery": "Insert a battery first"
 }
