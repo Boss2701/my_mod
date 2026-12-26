@@ -91,7 +91,9 @@ final class AutoTest {
         if (t == 320) { keys.keyJump.setDown(false); log(mc, "after up"); keys.keyUp.setDown(true); }
         if (t == 340) { log(mc, "after forward"); shot(mc, "5_fly"); keys.keyShift.setDown(true); }
         if (t == 360) { log(mc, "after nitro"); shot(mc, "6_nitro"); keys.keyShift.setDown(false); keys.keyUp.setDown(false); }
-        if (t == 370) keys.keySprint.setDown(true);
+        if (t == 362) mc.player.setXRot(-55.0F);
+        if (t == 378) { shot(mc, "6b_under"); mc.player.setXRot(10.0F); }
+        if (t == 380) keys.keySprint.setDown(true);
         if (t == 460) { log(mc, "after down"); keys.keySprint.setDown(false); }
         if (t == 480) keys.keyShift.setDown(true);
         if (t == 485) keys.keyShift.setDown(false);

@@ -22,5 +22,5 @@ jobs:
       - if: always()
         run: |
           git config user.name ci && git config user.email ci@local
-          mkdir -p shots && cp generator/run/screenshots/*.png shots/ 2>/dev/null || exit 0
+          mkdir -p shots; find . -name '[1-7]*_*.png'; find . -name '[1-7]*_*.png' -not -path './shots/*' -exec cp {} shots/ \;
           git add -f shots && git commit -qm "screenshots [skip ci]" && git push -q origin HEAD:autotest
