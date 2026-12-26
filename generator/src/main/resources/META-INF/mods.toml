@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="synth"
-version="3.0.0"
+version="3.1.0"
 displayName="Синтезатор железа"
 authors="Boss2701"
 description='''Футуристическая установка, производящая железо.'''

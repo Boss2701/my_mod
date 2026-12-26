@@ -51,6 +51,12 @@ public abstract class MachineBlock extends Block {
     private static final int TOTAL_SECONDS = 120;
     private static final int SECONDS_PER_PERCENT = 10;
     private static final int IRON_AMOUNT = 15;
+    /** пауза перед следующим циклом */
+    private static final int RESTART_DELAY = 20 * 3;
+    /** сколько готовых порций помещается внутри (по 15 слитков) */
+    private static final int MAX_STORED = 64;
+    /** готовые незабранные порции, хранятся в блоке рычага */
+    public static final IntegerProperty STORED = IntegerProperty.create("stored", 0, MAX_STORED);
 
     protected MachineBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -152,8 +158,15 @@ public abstract class MachineBlock extends Block {
                 player.sendOverlayMessage(Component.translatable("message.synth.no_power"));
             }
         } else if (state.getValue(READY)) {
+            BlockPos leverPos = at(origin, front, 1, 0, 1);
+            int iron = level.getBlockState(leverPos).getValue(STORED) * IRON_AMOUNT;
+            set(level, leverPos, STORED, 0);
             level.setBlock(pos, state.setValue(READY, false), Block.UPDATE_CLIENTS);
-            player.getInventory().placeItemBackInInventory(new ItemStack(Items.IRON_INGOT, IRON_AMOUNT));
+            while (iron > 0) {
+                int count = Math.min(iron, 64);
+                player.getInventory().placeItemBackInInventory(new ItemStack(Items.IRON_INGOT, count));
+                iron -= count;
+            }
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0F, 1.0F);
         } else {
             player.sendOverlayMessage(Component.translatable("message.synth.not_ready"));
@@ -194,7 +207,6 @@ public abstract class MachineBlock extends Block {
         BlockPos screen = at(origin, front, 0, 0, 1);
         BlockPos timer = at(origin, front, 0, 0, 2);
         set(level, screen, ON, on);
-        set(level, screen, READY, false);
         set(level, screen, STAGE, 0);
         set(level, timer, ON, on);
         set(level, timer, TIME, TOTAL_SECONDS);
@@ -223,9 +235,15 @@ public abstract class MachineBlock extends Block {
         BlockPos lamp = at(origin, front, 1, 0, 2);
         int left = level.getBlockState(timer).getValue(TIME);
         if (left == 0) {
+            // прошло 3 секунды: начинаем заново, железо остаётся внутри
+            set(level, timer, TIME, TOTAL_SECONDS);
+            set(level, pos, STAGE, 0);
+            level.scheduleTick(pos, this, 20);
             return;
         }
-        boolean powered = powered(level, origin, front);
+        BlockPos leverPos = at(origin, front, 1, 0, 1);
+        int stored = level.getBlockState(leverPos).getValue(STORED);
+        boolean powered = powered(level, origin, front) && stored < MAX_STORED;
         if (powered) {
             left--;
             int used = level.getBlockState(slot).getValue(USED) + 1;
@@ -236,7 +254,10 @@ public abstract class MachineBlock extends Block {
             set(level, slot, USED, used);
             set(level, timer, TIME, left);
             set(level, pos, STAGE, (TOTAL_SECONDS - left) * 40 / TOTAL_SECONDS);
-            set(level, pos, READY, left == 0);
+            if (left == 0) {
+                set(level, leverPos, STORED, stored + 1);
+                set(level, pos, READY, true);
+            }
         }
         boolean working = left > 0 && powered(level, origin, front);
         set(level, lamp, LIT, working);
@@ -250,6 +271,7 @@ public abstract class MachineBlock extends Block {
         }
         if (left == 0) {
             level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 0.7F, 1.4F);
+            level.scheduleTick(pos, this, RESTART_DELAY);
         } else {
             level.scheduleTick(pos, this, 20);
         }
@@ -366,7 +388,18 @@ public abstract class MachineBlock extends Block {
     public static final class Lever extends MachineBlock {
         public Lever(BlockBehaviour.Properties properties) {
             super(properties);
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false));
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false).setValue(STORED, 0));
+        }
+
+        /** При разрушении установки накопленное железо выпадает. */
+        @Override
+        protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+            int iron = state.getValue(STORED) * IRON_AMOUNT;
+            while (iron > 0) {
+                int count = Math.min(iron, 64);
+                Block.popResource(level, pos, new ItemStack(Items.IRON_INGOT, count));
+                iron -= count;
+            }
         }
 
         @Override
@@ -376,7 +409,7 @@ public abstract class MachineBlock extends Block {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            builder.add(FACING, ON);
+            builder.add(FACING, ON, STORED);
         }
     }
 

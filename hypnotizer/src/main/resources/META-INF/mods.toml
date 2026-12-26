@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="hypno"
-version="1.0.0"
+version="1.1.0"
 displayName="Гипнотизёр"
 authors="Boss2701"
 description='''Летающий монстр, который гипнотизирует взглядом.'''
