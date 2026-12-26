@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[64,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="bandage"
+version="1.0.0"
+displayName="Бинт"
+authors="Boss2701"
+description='''Бинт, которым можно перевязаться.'''
+
+[[dependencies.bandage]]
+    modId="forge"
+    mandatory=true
+    versionRange="[64,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bandage]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.1.2,26.2)"
+    ordering="NONE"
+    side="BOTH"
