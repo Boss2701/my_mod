@@ -3,4 +3,4 @@
 Держите бинт в руке и зажмите ЛКМ на 5 секунд: восстановится 4 сердца. Во время перевязки нельзя бежать.
 
 - Крафт: бумага + шерсть + бумага в ряд (2 бинта)
-- Скачать готовый .jar: https://github.com/Boss2701/my_mod/releases/latest
+- Скачать готовый .jar: https://github.com/Boss2701/my_mod/releases/download/latest/bandage.jar
