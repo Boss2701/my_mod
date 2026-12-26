@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hypno:item/hypnotizer_spawn_egg"
+ }
+}

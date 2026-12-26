@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[64,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="hypno"
+version="1.0.0"
+displayName="Гипнотизёр"
+authors="Boss2701"
+description='''Летающий монстр, который гипнотизирует взглядом.'''
+
+[[dependencies.hypno]]
+    modId="forge"
+    mandatory=true
+    versionRange="[64,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.hypno]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.1.2,26.2)"
+    ordering="NONE"
+    side="BOTH"
