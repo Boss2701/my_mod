@@ -17,6 +17,7 @@ public class MonstrumModel extends EntityModel<MonstrumRenderState> {
     private final ModelPart hips;
     private final ModelPart torso;
     private final ModelPart head;
+    private final ModelPart jaw;
     private final ModelPart[] thighs = new ModelPart[2];
     private final ModelPart[] shins = new ModelPart[2];
     private final ModelPart[] arms = new ModelPart[2];
@@ -26,6 +27,7 @@ public class MonstrumModel extends EntityModel<MonstrumRenderState> {
         hips = root.getChild("hips");
         torso = hips.getChild("torso");
         head = torso.getChild("head");
+        jaw = head.getChild("jaw");
         thighs[0] = hips.getChild("thigh_l");
         thighs[1] = hips.getChild("thigh_r");
         shins[0] = thighs[0].getChild("shin_l");
@@ -37,29 +39,77 @@ public class MonstrumModel extends EntityModel<MonstrumRenderState> {
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        PartDefinition hips = root.addOrReplaceChild("hips", CubeListBuilder.create(),
+        PartDefinition hips = root.addOrReplaceChild("hips", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4F, -2F, -2F, 8F, 5F, 4F),
                 PartPose.offsetAndRotation(0F, -24F, 0F, 0F, 0F, 0F));
-        PartDefinition thigh_l = hips.addOrReplaceChild("thigh_l", CubeListBuilder.create().texOffs(94, 0).addBox(-2F, 0F, -2F, 4F, 24F, 4F),
+        PartDefinition thigh_l = hips.addOrReplaceChild("thigh_l", CubeListBuilder.create()
+                .texOffs(24, 0).addBox(-1.5F, 0F, -1.5F, 3F, 23F, 3F)
+                .texOffs(36, 0).addBox(-2F, 21F, -2.5F, 4F, 4F, 5F),
                 PartPose.offsetAndRotation(3F, 0F, 0F, 0F, 0F, 0F));
-        PartDefinition shin_l = thigh_l.addOrReplaceChild("shin_l", CubeListBuilder.create().texOffs(110, 0).addBox(-1.5F, 0F, -1.5F, 3F, 24F, 3F),
+        PartDefinition shin_l = thigh_l.addOrReplaceChild("shin_l", CubeListBuilder.create()
+                .texOffs(54, 0).addBox(-1F, 0F, -1F, 2F, 23F, 2F)
+                .texOffs(62, 0).addBox(-2F, 22F, -5F, 4F, 2F, 7F),
                 PartPose.offsetAndRotation(0F, 24F, 0F, 0F, 0F, 0F));
-        PartDefinition thigh_r = hips.addOrReplaceChild("thigh_r", CubeListBuilder.create().texOffs(94, 0).addBox(-2F, 0F, -2F, 4F, 24F, 4F),
+        PartDefinition thigh_r = hips.addOrReplaceChild("thigh_r", CubeListBuilder.create()
+                .texOffs(84, 0).addBox(-1.5F, 0F, -1.5F, 3F, 23F, 3F)
+                .texOffs(96, 0).addBox(-2F, 21F, -2.5F, 4F, 4F, 5F),
                 PartPose.offsetAndRotation(-3F, 0F, 0F, 0F, 0F, 0F));
-        PartDefinition shin_r = thigh_r.addOrReplaceChild("shin_r", CubeListBuilder.create().texOffs(110, 0).addBox(-1.5F, 0F, -1.5F, 3F, 24F, 3F),
+        PartDefinition shin_r = thigh_r.addOrReplaceChild("shin_r", CubeListBuilder.create()
+                .texOffs(114, 0).addBox(-1F, 0F, -1F, 2F, 23F, 2F)
+                .texOffs(122, 0).addBox(-2F, 22F, -5F, 4F, 2F, 7F),
                 PartPose.offsetAndRotation(0F, 24F, 0F, 0F, 0F, 0F));
-        PartDefinition torso = hips.addOrReplaceChild("torso", CubeListBuilder.create().texOffs(68, 0).addBox(-4F, -22F, -2.5F, 8F, 22F, 5F).texOffs(52, 0).addBox(-2F, -32F, -2F, 4F, 12F, 4F),
+        PartDefinition torso = hips.addOrReplaceChild("torso", CubeListBuilder.create()
+                .texOffs(144, 0).addBox(-1.5F, -11F, -1F, 3F, 11F, 3F)
+                .texOffs(156, 0).addBox(-4.5F, -22F, -3F, 9F, 12F, 6F)
+                .texOffs(186, 0).addBox(-5.5F, -23F, -2F, 11F, 3F, 4F)
+                .texOffs(216, 0).addBox(-0.5F, -21F, 3F, 1F, 2F, 3F)
+                .texOffs(224, 0).addBox(-0.5F, -17F, 3F, 1F, 2F, 3F)
+                .texOffs(232, 0).addBox(-0.5F, -13F, 3F, 1F, 2F, 3F)
+                .texOffs(240, 0).addBox(-0.5F, -9F, 2F, 1F, 2F, 2F)
+                .texOffs(246, 0).addBox(-0.5F, -5F, 2F, 1F, 2F, 2F)
+                .texOffs(0, 26).addBox(-1.5F, -32F, -1.5F, 3F, 10F, 3F),
                 PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
-        PartDefinition head = torso.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-7F, -19F, -7F, 14F, 19F, 12F),
-                PartPose.offsetAndRotation(0F, -30F, 0F, 0.12F, 0F, 0F));
-        PartDefinition arm_l = torso.addOrReplaceChild("arm_l", CubeListBuilder.create().texOffs(122, 0).addBox(-1.5F, -24F, -1.5F, 3F, 24F, 3F),
-                PartPose.offsetAndRotation(4F, -19F, 0F, 0F, 0F, 0.75F));
-        PartDefinition fore_l = arm_l.addOrReplaceChild("fore_l", CubeListBuilder.create().texOffs(134, 0).addBox(-1.5F, 0F, -1.5F, 3F, 44F, 3F).texOffs(146, 0).addBox(-2.5F, 42F, -2F, 2F, 8F, 2F).texOffs(146, 0).addBox(0.5F, 42F, 0F, 2F, 8F, 2F),
-                PartPose.offsetAndRotation(0F, -23F, 0F, 0F, 0F, -0.95F));
-        PartDefinition arm_r = torso.addOrReplaceChild("arm_r", CubeListBuilder.create().texOffs(122, 0).addBox(-1.5F, -24F, -1.5F, 3F, 24F, 3F),
-                PartPose.offsetAndRotation(-4F, -19F, 0F, 0F, 0F, -0.75F));
-        PartDefinition fore_r = arm_r.addOrReplaceChild("fore_r", CubeListBuilder.create().texOffs(134, 0).addBox(-1.5F, 0F, -1.5F, 3F, 44F, 3F).texOffs(146, 0).addBox(-2.5F, 42F, -2F, 2F, 8F, 2F).texOffs(146, 0).addBox(0.5F, 42F, 0F, 2F, 8F, 2F),
-                PartPose.offsetAndRotation(0F, -23F, 0F, 0F, 0F, 0.95F));
-        return LayerDefinition.create(mesh, 256, 128);
+        PartDefinition head = torso.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(12, 26).addBox(-6F, -16F, -7F, 12F, 14F, 11F)
+                .texOffs(58, 26).addBox(-5F, -18F, -6F, 10F, 2F, 9F)
+                .texOffs(96, 26).addBox(-3.5F, -4F, -7.6F, 1F, 3F, 1F)
+                .texOffs(100, 26).addBox(-1.8F, -4F, -7.6F, 1F, 2F, 1F)
+                .texOffs(104, 26).addBox(0F, -4F, -7.6F, 1F, 2F, 1F)
+                .texOffs(108, 26).addBox(1.8F, -4F, -7.6F, 1F, 3F, 1F)
+                .texOffs(112, 26).addBox(3F, -4F, -7.6F, 1F, 2F, 1F),
+                PartPose.offsetAndRotation(0F, -31F, 0F, 0.14F, 0F, 0F));
+        PartDefinition jaw = head.addOrReplaceChild("jaw", CubeListBuilder.create()
+                .texOffs(116, 26).addBox(-5F, 0F, -9F, 10F, 3F, 9F)
+                .texOffs(154, 26).addBox(-4F, -2F, -8.8F, 1F, 2F, 1F)
+                .texOffs(158, 26).addBox(-2F, -2F, -8.8F, 1F, 2F, 1F)
+                .texOffs(162, 26).addBox(1F, -2F, -8.8F, 1F, 2F, 1F)
+                .texOffs(166, 26).addBox(3F, -2F, -8.8F, 1F, 2F, 1F),
+                PartPose.offsetAndRotation(0F, -3F, 2F, 0.25F, 0F, 0F));
+        PartDefinition arm_l = torso.addOrReplaceChild("arm_l", CubeListBuilder.create()
+                .texOffs(170, 26).addBox(-1.5F, -23F, -1.5F, 3F, 24F, 3F)
+                .texOffs(182, 26).addBox(-2F, -25F, -2F, 4F, 4F, 4F),
+                PartPose.offsetAndRotation(5F, -21F, 0F, 0F, 0F, 0.8F));
+        PartDefinition fore_l = arm_l.addOrReplaceChild("fore_l", CubeListBuilder.create()
+                .texOffs(198, 26).addBox(-1F, 0F, -1F, 2F, 40F, 2F)
+                .texOffs(206, 26).addBox(-2F, 39F, -1.5F, 4F, 5F, 3F)
+                .texOffs(220, 26).addBox(-2F, 44F, -1.5F, 1F, 11F, 1F)
+                .texOffs(224, 26).addBox(-0.5F, 44F, -1F, 1F, 13F, 1F)
+                .texOffs(228, 26).addBox(1F, 44F, -1.5F, 1F, 11F, 1F)
+                .texOffs(232, 26).addBox(-0.5F, 44F, 1F, 1F, 8F, 1F),
+                PartPose.offsetAndRotation(0F, -23F, 0F, 0F, 0F, -1.0F));
+        PartDefinition arm_r = torso.addOrReplaceChild("arm_r", CubeListBuilder.create()
+                .texOffs(236, 26).addBox(-1.5F, -23F, -1.5F, 3F, 24F, 3F)
+                .texOffs(0, 68).addBox(-2F, -25F, -2F, 4F, 4F, 4F),
+                PartPose.offsetAndRotation(-5F, -21F, 0F, 0F, 0F, -0.8F));
+        PartDefinition fore_r = arm_r.addOrReplaceChild("fore_r", CubeListBuilder.create()
+                .texOffs(16, 68).addBox(-1F, 0F, -1F, 2F, 40F, 2F)
+                .texOffs(24, 68).addBox(-2F, 39F, -1.5F, 4F, 5F, 3F)
+                .texOffs(38, 68).addBox(-2F, 44F, -1.5F, 1F, 11F, 1F)
+                .texOffs(42, 68).addBox(-0.5F, 44F, -1F, 1F, 13F, 1F)
+                .texOffs(46, 68).addBox(1F, 44F, -1.5F, 1F, 11F, 1F)
+                .texOffs(50, 68).addBox(-0.5F, 44F, 1F, 1F, 8F, 1F),
+                PartPose.offsetAndRotation(0F, -23F, 0F, 0F, 0F, 1.0F));
+        return LayerDefinition.create(mesh, 256, 256);
     }
 
     @Override
@@ -81,5 +131,12 @@ public class MonstrumModel extends EntityModel<MonstrumRenderState> {
             arms[i].xRot = -torso.xRot * 0.7F - swing * 0.4F + Mth.sin(state.ageInTicks * 0.08F + i) * 0.05F;
         }
         head.zRot = Mth.sin(state.ageInTicks * 0.9F) * 0.06F;
+        if (state.chasing) {
+            // в погоне разевает пасть, тянет руки вперёд и дёргает головой
+            jaw.xRot += 0.55F + Mth.sin(state.ageInTicks * 1.7F) * 0.12F;
+            arms[0].xRot -= 0.9F;
+            arms[1].xRot -= 0.9F;
+            head.zRot = Mth.sin(state.ageInTicks * 2.1F) * 0.16F;
+        }
     }
 }

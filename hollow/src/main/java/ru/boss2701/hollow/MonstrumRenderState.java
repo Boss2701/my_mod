@@ -4,4 +4,5 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 public class MonstrumRenderState extends LivingEntityRenderState {
     public float bend;
+    public boolean chasing;
 }

@@ -6,6 +6,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityDimensions;
@@ -23,6 +24,10 @@ public class Monstrum extends Monster {
     /** высота в десятых долях блока: 19..59 */
     private static final EntityDataAccessor<Integer> HEIGHT =
             SynchedEntityData.defineId(Monstrum.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> CHASING =
+            SynchedEntityData.defineId(Monstrum.class, EntityDataSerializers.BOOLEAN);
+    /** во сколько раз быстрее в погоне */
+    private static final double CHASE_SPEED = 1.4;
     private static final int TALL = 59;
     private static final int LOW = 19;
 
@@ -48,6 +53,17 @@ public class Monstrum extends Monster {
                 .add(Attributes.FOLLOW_RANGE, 48.0);
     }
 
+    public boolean isChasing() {
+        return entityData.get(CHASING);
+    }
+
+    private void setChasing(boolean chasing) {
+        if (chasing && !isChasing()) {
+            playSound(SoundEvents.ENDERMAN_SCREAM, 3.0F, 0.5F);
+        }
+        entityData.set(CHASING, chasing);
+    }
+
     public void pause(int ticks) {
         pause = ticks;
     }
@@ -56,6 +72,7 @@ public class Monstrum extends Monster {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(HEIGHT, TALL);
+        builder.define(CHASING, false);
     }
 
     @Override
@@ -150,6 +167,7 @@ public class Monstrum extends Monster {
         super.customServerAiStep(level);
         if (pause > 0) {
             pause--;
+            setChasing(false);
             getNavigation().stop();
             updateHeight(null);
             return;
@@ -157,6 +175,7 @@ public class Monstrum extends Monster {
         Player prey = level.getNearestPlayer(this, 48.0);
         if (prey == null || prey.isCreative() || prey.isSpectator() || !prey.isAlive()) {
             goal = null;
+            setChasing(false);
             updateHeight(null);
             return;
         }
@@ -171,12 +190,18 @@ public class Monstrum extends Monster {
             }
         }
         updateHeight(goal);
+        // погоня: видит жертву или идёт по крови
+        boolean chasing = goal != null && distanceToSqr(goal) > 2.0;
+        setChasing(chasing);
+        if (chasing && tickCount % 50 == 0) {
+            playSound(SoundEvents.ENDERMAN_SCREAM, 3.0F, 0.45F + random.nextFloat() * 0.25F);
+        }
         if (goal != null && tickCount % 5 == 0) {
-            boolean path = getNavigation().moveTo(goal.x, goal.y, goal.z, 1.0);
+            boolean path = getNavigation().moveTo(goal.x, goal.y, goal.z, CHASE_SPEED);
             // путь не найден (низкий проход) - идём напрямую
             if (!path || (sees && distanceTo(prey) < 5)) {
                 getNavigation().stop();
-                getMoveControl().setWantedPosition(goal.x, goal.y, goal.z, 1.0);
+                getMoveControl().setWantedPosition(goal.x, goal.y, goal.z, CHASE_SPEED);
             }
         }
         double dx = prey.getX() - getX();
