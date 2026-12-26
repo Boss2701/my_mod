@@ -2,11 +2,11 @@
  "parent": "minecraft:block/block",
  "textures": {
   "particle": "synth:block/side",
-  "north": "synth:block/base_front",
-  "south": "synth:block/side",
+  "side": "synth:block/side",
+  "cap": "synth:block/cap",
+  "north": "synth:block/vents",
   "east": "synth:block/side",
-  "west": "synth:block/side",
-  "cap": "synth:block/cap"
+  "west": "synth:block/side"
  },
  "elements": [
   {
@@ -38,7 +38,7 @@
       16,
       16
      ],
-     "texture": "#south",
+     "texture": "#side",
      "cullface": "south"
     },
     "east": {

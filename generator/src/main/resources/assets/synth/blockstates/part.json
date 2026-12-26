@@ -1,0 +1,184 @@
+{
+ "variants": {
+  "facing=north,x=0,y=0,z=0": {
+   "model": "synth:block/part_000"
+  },
+  "facing=east,x=0,y=0,z=0": {
+   "model": "synth:block/part_000",
+   "y": 90
+  },
+  "facing=south,x=0,y=0,z=0": {
+   "model": "synth:block/part_000",
+   "y": 180
+  },
+  "facing=west,x=0,y=0,z=0": {
+   "model": "synth:block/part_000",
+   "y": 270
+  },
+  "facing=north,x=0,y=1,z=0": {
+   "model": "synth:block/part_001"
+  },
+  "facing=east,x=0,y=1,z=0": {
+   "model": "synth:block/part_001",
+   "y": 90
+  },
+  "facing=south,x=0,y=1,z=0": {
+   "model": "synth:block/part_001",
+   "y": 180
+  },
+  "facing=west,x=0,y=1,z=0": {
+   "model": "synth:block/part_001",
+   "y": 270
+  },
+  "facing=north,x=0,y=2,z=0": {
+   "model": "synth:block/part_002"
+  },
+  "facing=east,x=0,y=2,z=0": {
+   "model": "synth:block/part_002",
+   "y": 90
+  },
+  "facing=south,x=0,y=2,z=0": {
+   "model": "synth:block/part_002",
+   "y": 180
+  },
+  "facing=west,x=0,y=2,z=0": {
+   "model": "synth:block/part_002",
+   "y": 270
+  },
+  "facing=north,x=0,y=0,z=1": {
+   "model": "synth:block/part_010"
+  },
+  "facing=east,x=0,y=0,z=1": {
+   "model": "synth:block/part_010",
+   "y": 90
+  },
+  "facing=south,x=0,y=0,z=1": {
+   "model": "synth:block/part_010",
+   "y": 180
+  },
+  "facing=west,x=0,y=0,z=1": {
+   "model": "synth:block/part_010",
+   "y": 270
+  },
+  "facing=north,x=0,y=1,z=1": {
+   "model": "synth:block/part_011"
+  },
+  "facing=east,x=0,y=1,z=1": {
+   "model": "synth:block/part_011",
+   "y": 90
+  },
+  "facing=south,x=0,y=1,z=1": {
+   "model": "synth:block/part_011",
+   "y": 180
+  },
+  "facing=west,x=0,y=1,z=1": {
+   "model": "synth:block/part_011",
+   "y": 270
+  },
+  "facing=north,x=0,y=2,z=1": {
+   "model": "synth:block/part_012"
+  },
+  "facing=east,x=0,y=2,z=1": {
+   "model": "synth:block/part_012",
+   "y": 90
+  },
+  "facing=south,x=0,y=2,z=1": {
+   "model": "synth:block/part_012",
+   "y": 180
+  },
+  "facing=west,x=0,y=2,z=1": {
+   "model": "synth:block/part_012",
+   "y": 270
+  },
+  "facing=north,x=1,y=0,z=0": {
+   "model": "synth:block/part_100"
+  },
+  "facing=east,x=1,y=0,z=0": {
+   "model": "synth:block/part_100",
+   "y": 90
+  },
+  "facing=south,x=1,y=0,z=0": {
+   "model": "synth:block/part_100",
+   "y": 180
+  },
+  "facing=west,x=1,y=0,z=0": {
+   "model": "synth:block/part_100",
+   "y": 270
+  },
+  "facing=north,x=1,y=1,z=0": {
+   "model": "synth:block/part_101"
+  },
+  "facing=east,x=1,y=1,z=0": {
+   "model": "synth:block/part_101",
+   "y": 90
+  },
+  "facing=south,x=1,y=1,z=0": {
+   "model": "synth:block/part_101",
+   "y": 180
+  },
+  "facing=west,x=1,y=1,z=0": {
+   "model": "synth:block/part_101",
+   "y": 270
+  },
+  "facing=north,x=1,y=2,z=0": {
+   "model": "synth:block/part_102"
+  },
+  "facing=east,x=1,y=2,z=0": {
+   "model": "synth:block/part_102",
+   "y": 90
+  },
+  "facing=south,x=1,y=2,z=0": {
+   "model": "synth:block/part_102",
+   "y": 180
+  },
+  "facing=west,x=1,y=2,z=0": {
+   "model": "synth:block/part_102",
+   "y": 270
+  },
+  "facing=north,x=1,y=0,z=1": {
+   "model": "synth:block/part_110"
+  },
+  "facing=east,x=1,y=0,z=1": {
+   "model": "synth:block/part_110",
+   "y": 90
+  },
+  "facing=south,x=1,y=0,z=1": {
+   "model": "synth:block/part_110",
+   "y": 180
+  },
+  "facing=west,x=1,y=0,z=1": {
+   "model": "synth:block/part_110",
+   "y": 270
+  },
+  "facing=north,x=1,y=1,z=1": {
+   "model": "synth:block/part_111"
+  },
+  "facing=east,x=1,y=1,z=1": {
+   "model": "synth:block/part_111",
+   "y": 90
+  },
+  "facing=south,x=1,y=1,z=1": {
+   "model": "synth:block/part_111",
+   "y": 180
+  },
+  "facing=west,x=1,y=1,z=1": {
+   "model": "synth:block/part_111",
+   "y": 270
+  },
+  "facing=north,x=1,y=2,z=1": {
+   "model": "synth:block/part_112"
+  },
+  "facing=east,x=1,y=2,z=1": {
+   "model": "synth:block/part_112",
+   "y": 90
+  },
+  "facing=south,x=1,y=2,z=1": {
+   "model": "synth:block/part_112",
+   "y": 180
+  },
+  "facing=west,x=1,y=2,z=1": {
+   "model": "synth:block/part_112",
+   "y": 270
+  }
+ }
+}

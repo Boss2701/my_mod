@@ -1,6 +1,12 @@
 {
  "block.synth.synth": "Синтезатор железа",
+ "block.synth.part": "Синтезатор железа",
  "block.synth.core": "Синтезатор железа",
  "block.synth.top": "Синтезатор железа",
- "message.synth.not_ready": "Железо ещё не готово"
+ "block.synth.lever": "Синтезатор железа",
+ "block.synth.lamp": "Синтезатор железа",
+ "block.synth.slot": "Синтезатор железа",
+ "item.synth.battery": "Батарея",
+ "message.synth.not_ready": "Железо ещё не готово",
+ "message.synth.no_power": "Нет заряда: вставьте батарею сзади"
 }

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "synth:battery",
+  "minecraft:redstone_block"
+ ],
+ "result": {
+  "id": "synth:battery",
+  "count": 1
+ }
+}

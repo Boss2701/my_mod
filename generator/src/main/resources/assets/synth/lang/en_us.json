@@ -1,6 +1,12 @@
 {
  "block.synth.synth": "Iron Synthesizer",
+ "block.synth.part": "Iron Synthesizer",
  "block.synth.core": "Iron Synthesizer",
  "block.synth.top": "Iron Synthesizer",
- "message.synth.not_ready": "Iron is not ready yet"
+ "block.synth.lever": "Iron Synthesizer",
+ "block.synth.lamp": "Iron Synthesizer",
+ "block.synth.slot": "Iron Synthesizer",
+ "item.synth.battery": "Battery",
+ "message.synth.not_ready": "Iron is not ready yet",
+ "message.synth.no_power": "No power: insert a battery at the back"
 }
