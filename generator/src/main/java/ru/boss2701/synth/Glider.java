@@ -66,8 +66,13 @@ public class Glider extends Mob {
                 || !(event.getEntityMounting() instanceof Player player)) {
             return false;
         }
-        boolean landed = glider.onGround() && glider.getDeltaMovement().horizontalDistance() < 0.08;
+        boolean landed = glider.landed() && glider.getDeltaMovement().horizontalDistance() < 0.08;
         return player.isAlive() && glider.isAlive() && !glider.isRemoved() && !landed;
+    }
+
+    /** onGround() не годится: у неподвижно стоящего глайдера без гравитации он всегда false. */
+    private boolean landed() {
+        return !level().noCollision(this, getBoundingBox().move(0.0, -0.2, 0.0));
     }
 
     @Override
@@ -200,7 +205,7 @@ public class Glider extends Mob {
                 double vy = keys.jump() ? 0.45 : keys.sprint() ? -0.45 : 0.0;
                 Vec3 flat = moving ? dir.normalize().scale(speed) : Vec3.ZERO;
                 target = new Vec3(flat.x, vy, flat.z);
-                if (!onGround() || moving || vy > 0) {
+                if (!landed() || moving || vy > 0) {
                     entityData.set(ENERGY, Math.max(0, energy - (boost ? 2 : 1)));
                 }
             }
