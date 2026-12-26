@@ -54,7 +54,7 @@ public final class SynthMod {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
     public static final RegistryObject<EntityType<Glider>> GLIDER = ENTITIES.register("glider",
             () -> EntityType.Builder.of(Glider::new, MobCategory.MISC)
-                    .sized(1.5F, 0.5F).clientTrackingRange(10).updateInterval(1)
+                    .sized(1.5F, 0.45F).passengerAttachments(1.04F).clientTrackingRange(10).updateInterval(1)
                     .build(ENTITIES.key("glider")));
     public static final RegistryObject<Item> GLIDER_ITEM = ITEMS.register("glider",
             () -> new GliderItem(new Item.Properties().setId(ITEMS.key("glider")).stacksTo(1)));

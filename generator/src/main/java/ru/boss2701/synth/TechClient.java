@@ -15,6 +15,7 @@ public final class TechClient {
     private static CameraType previous;
 
     static void init() {
+        Glider.clientInput = () -> Minecraft.getInstance().player.input.keyPresses;
         EntityRenderersEvent.RegisterLayerDefinitions.BUS.addListener(TechClient::layers);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(TechClient::renderers);
         AddGuiOverlayLayersEvent.BUS.addListener(TechClient::overlay);
@@ -70,6 +71,10 @@ public final class TechClient {
         graphics.fill(x, y, x + 40, y + 12, 0xFF101418);
         graphics.fill(x + 41, y + 3, x + 44, y + 9, 0xFFFFFFFF);
         graphics.fill(x + 2, y + 2, x + 2 + (int) Math.ceil(36 * percent / 100.0), y + 10, color);
+        if (percent == 0) {
+            String warn = "НЕТ ЗАРЯДА";
+            graphics.text(mc.font, warn, width - 8 - mc.font.width(warn), height - 46, 0xFFFF3B30, true);
+        }
 
         // слева внизу: нитро
         graphics.text(mc.font, "НИТРО", 8, height - 28, 0xFF7FD4FF, true);
