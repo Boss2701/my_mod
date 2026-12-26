@@ -30,3 +30,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "build-${{ github.run_number }}" build/libs/*.jar --title "Бинт, сборка ${{ github.run_number }}" --notes "Minecraft 26.1.2, Forge. Скачайте файл .jar и положите в папку mods." --target "$GITHUB_SHA" --latest
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/libs/*.jar bandage.jar
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Мод Бинт" --notes "Minecraft 26.1.2, Forge 64" --target "$GITHUB_SHA"
+          gh release upload latest bandage.jar --clobber
