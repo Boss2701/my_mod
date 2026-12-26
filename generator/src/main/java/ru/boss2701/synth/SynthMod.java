@@ -81,6 +81,7 @@ public final class SynthMod {
         Glider.initEvents();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             TechClient.init();
+            AutoTest.init();
         }
         BuildCreativeModeTabContentsEvent.BUS.addListener(SynthMod::addToCreativeTab);
     }

@@ -1,0 +1,26 @@
+name: autotest
+on:
+  push:
+    branches: [autotest]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '9.5.0'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libopenal1 >/dev/null
+          mkdir -p generator/run
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\ntutorialStep:none\nlang:ru_ru\n' > generator/run/options.txt
+      - run: LIBGL_ALWAYS_SOFTWARE=1 timeout 700 xvfb-run -a -s "-screen 0 1280x720x24" gradle -p generator runClient --no-daemon --no-configuration-cache
+      - if: always()
+        run: |
+          git config user.name ci && git config user.email ci@local
+          mkdir -p shots && cp generator/run/screenshots/*.png shots/ 2>/dev/null || exit 0
+          git add -f shots && git commit -qm "screenshots [skip ci]" && git push -q origin HEAD:autotest
