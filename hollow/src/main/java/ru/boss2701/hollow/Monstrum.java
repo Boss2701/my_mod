@@ -26,8 +26,12 @@ public class Monstrum extends Monster {
             SynchedEntityData.defineId(Monstrum.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CHASING =
             SynchedEntityData.defineId(Monstrum.class, EntityDataSerializers.BOOLEAN);
-    /** во сколько раз быстрее в погоне */
-    private static final double CHASE_SPEED = 1.4;
+    private static final EntityDataAccessor<Boolean> LICKING =
+            SynchedEntityData.defineId(Monstrum.class, EntityDataSerializers.BOOLEAN);
+    private static final double CHASE_SPEED = 1.0;
+    /** скорость согнувшись относительно обычной */
+    private static final double CROUCH_SPEED = 0.45;
+    private static final int LICK_TICKS = 70;
     private static final int TALL = 59;
     private static final int LOW = 19;
 
@@ -47,10 +51,20 @@ public class Monstrum extends Monster {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 60.0)
                 .add(Attributes.ATTACK_DAMAGE, 6.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.27)
+                .add(Attributes.MOVEMENT_SPEED, 0.23)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 48.0);
+    }
+
+    public boolean isLicking() {
+        return entityData.get(LICKING);
+    }
+
+    /** чем сильнее согнулся, тем медленнее */
+    private double currentSpeed() {
+        double low = (TALL - entityData.get(HEIGHT)) / (double) (TALL - LOW);
+        return CHASE_SPEED * (1.0 - (1.0 - CROUCH_SPEED) * low);
     }
 
     public boolean isChasing() {
@@ -73,6 +87,7 @@ public class Monstrum extends Monster {
         super.defineSynchedData(builder);
         builder.define(HEIGHT, TALL);
         builder.define(CHASING, false);
+        builder.define(LICKING, false);
     }
 
     @Override
@@ -168,6 +183,11 @@ public class Monstrum extends Monster {
         if (pause > 0) {
             pause--;
             setChasing(false);
+            if (pause == 0) {
+                entityData.set(LICKING, false);
+            } else if (isLicking() && pause % 18 == 0) {
+                playSound(SoundEvents.GENERIC_DRINK.value(), 1.2F, 0.6F);
+            }
             getNavigation().stop();
             updateHeight(null);
             return;
@@ -193,15 +213,15 @@ public class Monstrum extends Monster {
         // погоня: видит жертву или идёт по крови
         boolean chasing = goal != null && distanceToSqr(goal) > 2.0;
         setChasing(chasing);
-        if (chasing && tickCount % 50 == 0) {
+        if (chasing && tickCount % 80 == 0) {
             playSound(SoundEvents.ENDERMAN_SCREAM, 3.0F, 0.45F + random.nextFloat() * 0.25F);
         }
         if (goal != null && tickCount % 5 == 0) {
-            boolean path = getNavigation().moveTo(goal.x, goal.y, goal.z, CHASE_SPEED);
+            boolean path = getNavigation().moveTo(goal.x, goal.y, goal.z, currentSpeed());
             // путь не найден (низкий проход) - идём напрямую
             if (!path || (sees && distanceTo(prey) < 5)) {
                 getNavigation().stop();
-                getMoveControl().setWantedPosition(goal.x, goal.y, goal.z, CHASE_SPEED);
+                getMoveControl().setWantedPosition(goal.x, goal.y, goal.z, currentSpeed());
             }
         }
         double dx = prey.getX() - getX();
@@ -210,7 +230,10 @@ public class Monstrum extends Monster {
         if (sees && dx * dx + dz * dz < 2.6 * 2.6 && dy > -2 && dy < 4) {
             swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             if (prey.hurtServer(level, damageSources().mobAttack(this), 6.0F)) {
-                pause = 60;
+                pause = LICK_TICKS;
+                entityData.set(LICKING, true);
+                getNavigation().stop();
+                getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
             }
         }
     }

@@ -1,0 +1,20 @@
+{
+ "girl.help1": {
+  "subtitle": "subtitle.hollow.help1",
+  "sounds": [
+   "hollow:girl/help1"
+  ]
+ },
+ "girl.help2": {
+  "subtitle": "subtitle.hollow.help2",
+  "sounds": [
+   "hollow:girl/help2"
+  ]
+ },
+ "girl.help3": {
+  "subtitle": "subtitle.hollow.help3",
+  "sounds": [
+   "hollow:girl/help3"
+  ]
+ }
+}

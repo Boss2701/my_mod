@@ -23,6 +23,7 @@ public class MonstrumRenderer extends MobRenderer<Monstrum, MonstrumRenderState,
         super.extractRenderState(entity, state, partialTick);
         state.bend = Mth.lerp(partialTick, entity.bendOld, entity.bend);
         state.chasing = entity.isChasing();
+        state.licking = entity.isLicking();
     }
 
     @Override

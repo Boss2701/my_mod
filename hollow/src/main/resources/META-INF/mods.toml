@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="hollow"
-version="1.1.0"
+version="1.2.0"
 displayName="Пустотелая"
 authors="Boss2701"
 description='''Хоррор-монстр, который прячется внутри девушки.'''

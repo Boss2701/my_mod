@@ -6,5 +6,8 @@
  "item.hollow.monster_spawn_egg": "Яйцо призыва Пустотелой",
  "message.hollow.help1": "<Девушка> Пожалуйста... помоги мне...",
  "message.hollow.help2": "<Девушка> Внутри что-то есть...",
- "message.hollow.help3": "<Девушка> НЕ СМОТРИ!"
+ "message.hollow.help3": "<Девушка> НЕ СМОТРИ!",
+ "subtitle.hollow.help1": "Девушка просит о помощи",
+ "subtitle.hollow.help2": "Девушка: внутри что-то есть",
+ "subtitle.hollow.help3": "Девушка: не смотри на меня!"
 }

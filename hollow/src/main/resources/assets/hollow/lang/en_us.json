@@ -6,5 +6,8 @@
  "item.hollow.monster_spawn_egg": "Hollow Spawn Egg",
  "message.hollow.help1": "<Girl> Please... help me...",
  "message.hollow.help2": "<Girl> There is something inside...",
- "message.hollow.help3": "<Girl> DON'T LOOK!"
+ "message.hollow.help3": "<Girl> DON'T LOOK!",
+ "subtitle.hollow.help1": "Girl begs for help",
+ "subtitle.hollow.help2": "Girl: something is inside",
+ "subtitle.hollow.help3": "Girl: don't look at me!"
 }

@@ -111,10 +111,13 @@ public class Girl extends PathfinderMob {
         entityData.set(SCENE, t);
         if (t == 5) {
             say(player, "message.hollow.help1");
+            playSound(HollowMod.HELP1.get(), 1.5F, 1.0F);
         } else if (t == 45) {
             say(player, "message.hollow.help2");
+            playSound(HollowMod.HELP2.get(), 1.5F, 1.0F);
         } else if (t == 75) {
             say(player, "message.hollow.help3");
+            playSound(HollowMod.HELP3.get(), 1.5F, 1.0F);
         }
         if (t >= SPLIT_AT) {
             if (t == SPLIT_AT) {
