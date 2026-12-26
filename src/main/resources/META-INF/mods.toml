@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="bandage"
-version="1.1.0"
+version="1.2.0"
 displayName="Бинт и ранения"
 authors="Boss2701"
 description='''Бинт, брызги крови, замедление и кровавый след.'''

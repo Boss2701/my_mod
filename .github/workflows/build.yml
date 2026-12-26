@@ -29,6 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/libs/*.jar bandage.jar
-          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Мод Бинт" --notes "Minecraft 26.1.2, Forge 64" --target "$GITHUB_SHA"
-          gh release upload latest bandage.jar --clobber
+          jar=$(ls build/libs/*.jar)
+          tag="v$(basename "$jar" .jar | sed 's/.*-//')"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Бинт и ранения $tag" --notes "Minecraft 26.1.2, Forge 64" --target "$GITHUB_SHA" --latest
+          gh release upload "$tag" "$jar" --clobber

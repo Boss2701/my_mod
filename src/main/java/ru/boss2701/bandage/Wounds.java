@@ -24,13 +24,19 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 public final class Wounds {
     /** 8 сердец = 16 единиц здоровья */
     private static final float BLEED_LIMIT = 16.0F;
-    private static final int SLOW_TICKS = 40;
+    private static final int SLOW_TICKS = 100;
+    /** 5 сердец = 10 единиц здоровья */
+    private static final float BLIND_LIMIT = 10.0F;
+    private static final int BLIND_TICKS = 60;
+    /** сколько после удара капает кровь, даже если здоровья много */
+    private static final int DRIP_TICKS = 40;
 
     private static final Map<UUID, State> STATES = new HashMap<>();
 
     private static final class State {
         boolean bleeding;
         int hitTicks;
+        boolean wasLow;
         int cooldown;
         Vec3 lastDrop = Vec3.ZERO;
     }
@@ -53,8 +59,8 @@ public final class Wounds {
         if (victim instanceof ServerPlayer player && !player.isCreative() && !player.isSpectator()) {
             boolean attacked = event.getSource().getEntity() instanceof LivingEntity;
             if (attacked || event.getSource().is(DamageTypeTags.IS_FALL)) {
-                player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, SLOW_TICKS, 0, false, false, true));
-                STATES.computeIfAbsent(player.getUUID(), id -> new State()).hitTicks = SLOW_TICKS;
+                player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, SLOW_TICKS, 1, false, false, true));
+                STATES.computeIfAbsent(player.getUUID(), id -> new State()).hitTicks = DRIP_TICKS;
                 spray(level, player, 15, 0.08);
                 placeBlood(level, player.blockPosition(), 2);
             }
@@ -77,6 +83,12 @@ public final class Wounds {
         } else if (health > BLEED_LIMIT) {
             state.bleeding = false;
         }
+        // слепота один раз, когда здоровье опускается ниже 5 сердец
+        boolean low = health < BLIND_LIMIT;
+        if (low && !state.wasLow) {
+            player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLIND_TICKS, 0, false, false, true));
+        }
+        state.wasLow = low;
         if (state.hitTicks > 0) {
             state.hitTicks--;
         }
