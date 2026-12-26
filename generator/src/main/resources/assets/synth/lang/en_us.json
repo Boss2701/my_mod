@@ -15,5 +15,6 @@
  "entity.synth.glider": "Glider",
  "message.synth.power_on": "Power restored",
  "message.synth.power_off": "Power off",
- "message.synth.no_battery": "Insert a battery first"
+ "message.synth.no_battery": "Insert a battery first",
+ "message.synth.controls": "Space: up · Ctrl: down · Shift: nitro · land and Shift to dismount"
 }

@@ -15,5 +15,6 @@
  "entity.synth.glider": "Глайдер",
  "message.synth.power_on": "Питание восстановлено",
  "message.synth.power_off": "Питание отключено",
- "message.synth.no_battery": "Вставь батарею: слезь и нажми по глайдеру с батареей в руке"
+ "message.synth.no_battery": "Вставь батарею: слезь и нажми по глайдеру с батареей в руке",
+ "message.synth.controls": "Пробел: вверх · Ctrl: вниз · Shift: нитро · слезть: приземлись и Shift"
 }
