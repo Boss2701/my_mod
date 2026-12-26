@@ -8,5 +8,11 @@
  "block.synth.slot": "Iron Synthesizer",
  "item.synth.battery": "Battery",
  "message.synth.not_ready": "Iron is not ready yet",
- "message.synth.no_power": "No power: insert a battery at the back"
+ "message.synth.no_power": "No power: insert a battery at the back",
+ "block.synth.panel": "Power Panel",
+ "block.synth.power_field": "Power Field",
+ "item.synth.glider": "Glider",
+ "entity.synth.glider": "Glider",
+ "message.synth.power_on": "Power restored",
+ "message.synth.power_off": "Power off"
 }

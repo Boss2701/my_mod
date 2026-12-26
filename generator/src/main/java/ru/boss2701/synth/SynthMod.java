@@ -1,6 +1,11 @@
 package ru.boss2701.synth;
 
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -36,6 +41,24 @@ public final class SynthMod {
     public static final RegistryObject<MachineBlock.Slot> SLOT = BLOCKS.register("slot",
             () -> new MachineBlock.Slot(props("slot").noLootTable()));
 
+    public static final RegistryObject<PanelBlock> PANEL = BLOCKS.register("panel",
+            () -> new PanelBlock(props("panel")));
+    public static final RegistryObject<FieldBlock> FIELD = BLOCKS.register("power_field",
+            () -> new FieldBlock(BlockBehaviour.Properties.of()
+                    .setId(BLOCKS.key("power_field"))
+                    .noCollision().noLootTable().replaceable().instabreak().noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<Item> PANEL_ITEM = ITEMS.register("panel",
+            () -> new BlockItem(PANEL.get(), new Item.Properties().setId(ITEMS.key("panel")).useBlockDescriptionPrefix()));
+
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
+    public static final RegistryObject<EntityType<Glider>> GLIDER = ENTITIES.register("glider",
+            () -> EntityType.Builder.of(Glider::new, MobCategory.MISC)
+                    .sized(1.5F, 0.5F).clientTrackingRange(10).updateInterval(1)
+                    .build(ENTITIES.key("glider")));
+    public static final RegistryObject<Item> GLIDER_ITEM = ITEMS.register("glider",
+            () -> new GliderItem(new Item.Properties().setId(ITEMS.key("glider")).stacksTo(1)));
+
     public static final RegistryObject<Item> SYNTH_ITEM = ITEMS.register("synth",
             () -> new BlockItem(BASE.get(), new Item.Properties().setId(ITEMS.key("synth")).useBlockDescriptionPrefix()));
     public static final RegistryObject<Item> BATTERY = ITEMS.register("battery",
@@ -51,7 +74,14 @@ public final class SynthMod {
 
     public SynthMod(FMLJavaModLoadingContext context) {
         BLOCKS.register(context.getModBusGroup());
+        ENTITIES.register(context.getModBusGroup());
         ITEMS.register(context.getModBusGroup());
+        EntityAttributeCreationEvent.BUS.addListener(
+                (EntityAttributeCreationEvent event) -> event.put(GLIDER.get(), Glider.createAttributes().build()));
+        Glider.initEvents();
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            TechClient.init();
+        }
         BuildCreativeModeTabContentsEvent.BUS.addListener(SynthMod::addToCreativeTab);
     }
 
@@ -59,6 +89,8 @@ public final class SynthMod {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(SYNTH_ITEM.get());
             event.accept(BATTERY.get());
+            event.accept(PANEL_ITEM.get());
+            event.accept(GLIDER_ITEM.get());
         }
     }
 }

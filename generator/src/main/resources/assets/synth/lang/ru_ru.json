@@ -8,5 +8,11 @@
  "block.synth.slot": "Синтезатор железа",
  "item.synth.battery": "Батарея",
  "message.synth.not_ready": "Железо ещё не готово",
- "message.synth.no_power": "Нет заряда: вставьте батарею сзади"
+ "message.synth.no_power": "Нет заряда: вставьте батарею сзади",
+ "block.synth.panel": "Электрощиток",
+ "block.synth.power_field": "Силовое поле",
+ "item.synth.glider": "Глайдер",
+ "entity.synth.glider": "Глайдер",
+ "message.synth.power_on": "Питание восстановлено",
+ "message.synth.power_off": "Питание отключено"
 }

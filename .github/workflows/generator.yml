@@ -28,5 +28,5 @@ jobs:
         run: |
           jar=$(ls generator/build/libs/*.jar)
           tag="synth-v$(basename "$jar" .jar | sed 's/.*-//')"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Синтезатор железа $tag" --notes "Minecraft 26.1.2, Forge 64" --target "$GITHUB_SHA"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Технологии $tag" --notes "Minecraft 26.1.2, Forge 64" --target "$GITHUB_SHA"
           gh release upload "$tag" "$jar" --clobber

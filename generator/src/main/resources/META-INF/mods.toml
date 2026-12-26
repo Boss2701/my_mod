@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="synth"
-version="3.1.0"
-displayName="Синтезатор железа"
+version="4.0.0"
+displayName="Технологии"
 authors="Boss2701"
-description='''Футуристическая установка, производящая железо.'''
+description='''Синтезатор железа, батарея, электрощиток и глайдер.'''
 
 [[dependencies.synth]]
     modId="forge"

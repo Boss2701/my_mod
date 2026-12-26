@@ -1,11 +1,1 @@
-{
- "values": [
-  "synth:synth",
-  "synth:part",
-  "synth:core",
-  "synth:top",
-  "synth:lever",
-  "synth:lamp",
-  "synth:slot"
- ]
-}
+{"values": ["synth:synth", "synth:part", "synth:core", "synth:top", "synth:lever", "synth:lamp", "synth:slot", "synth:panel"]}
