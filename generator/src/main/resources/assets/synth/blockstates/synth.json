@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "synth:block/base"
+  },
+  "facing=east": {
+   "model": "synth:block/base",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "synth:block/base",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "synth:block/base",
+   "y": 270
+  }
+ }
+}

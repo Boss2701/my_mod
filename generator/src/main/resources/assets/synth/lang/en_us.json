@@ -1,0 +1,6 @@
+{
+ "block.synth.synth": "Iron Synthesizer",
+ "block.synth.core": "Iron Synthesizer",
+ "block.synth.top": "Iron Synthesizer",
+ "message.synth.not_ready": "Iron is not ready yet"
+}

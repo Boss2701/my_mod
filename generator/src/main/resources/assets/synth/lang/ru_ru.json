@@ -1,0 +1,6 @@
+{
+ "block.synth.synth": "Синтезатор железа",
+ "block.synth.core": "Синтезатор железа",
+ "block.synth.top": "Синтезатор железа",
+ "message.synth.not_ready": "Железо ещё не готово"
+}
