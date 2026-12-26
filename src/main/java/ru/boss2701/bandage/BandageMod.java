@@ -2,6 +2,9 @@ package ru.boss2701.bandage;
 
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -24,11 +27,24 @@ public final class BandageMod {
     public static final RegistryObject<Item> BANDAGE = ITEMS.register("bandage",
             () -> new Item(new Item.Properties().setId(ITEMS.key("bandage")).stacksTo(16)));
 
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
+
+    public static final RegistryObject<BloodBlock> BLOOD = BLOCKS.register("blood",
+            () -> new BloodBlock(BlockBehaviour.Properties.of()
+                    .setId(BLOCKS.key("blood"))
+                    .noCollision()
+                    .instabreak()
+                    .replaceable()
+                    .noLootTable()
+                    .pushReaction(PushReaction.DESTROY)));
+
     public BandageMod(FMLJavaModLoadingContext context) {
+        BLOCKS.register(context.getModBusGroup());
         ITEMS.register(context.getModBusGroup());
         BuildCreativeModeTabContentsEvent.BUS.addListener(BandageMod::addToCreativeTab);
         BandageNetwork.init();
         BandageServer.init();
+        Wounds.init();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             BandageClient.init();
         }

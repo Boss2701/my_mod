@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="bandage"
-version="1.0.0"
-displayName="Бинт"
+version="1.1.0"
+displayName="Бинт и ранения"
 authors="Boss2701"
-description='''Бинт, которым можно перевязаться.'''
+description='''Бинт, брызги крови, замедление и кровавый след.'''
 
 [[dependencies.bandage]]
     modId="forge"

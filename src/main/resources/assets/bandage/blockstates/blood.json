@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "size=1": [
+      {
+        "model": "bandage:block/blood_1"
+      },
+      {
+        "model": "bandage:block/blood_1",
+        "y": 90
+      },
+      {
+        "model": "bandage:block/blood_1",
+        "y": 180
+      },
+      {
+        "model": "bandage:block/blood_1",
+        "y": 270
+      }
+    ],
+    "size=2": [
+      {
+        "model": "bandage:block/blood_2"
+      },
+      {
+        "model": "bandage:block/blood_2",
+        "y": 90
+      },
+      {
+        "model": "bandage:block/blood_2",
+        "y": 180
+      },
+      {
+        "model": "bandage:block/blood_2",
+        "y": 270
+      }
+    ],
+    "size=3": [
+      {
+        "model": "bandage:block/blood_3"
+      },
+      {
+        "model": "bandage:block/blood_3",
+        "y": 90
+      },
+      {
+        "model": "bandage:block/blood_3",
+        "y": 180
+      },
+      {
+        "model": "bandage:block/blood_3",
+        "y": 270
+      }
+    ]
+  }
+}
