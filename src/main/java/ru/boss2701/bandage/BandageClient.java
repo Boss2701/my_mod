@@ -1,6 +1,7 @@
 package ru.boss2701.bandage;
 
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
@@ -30,7 +31,7 @@ public final class BandageClient {
             reset();
             return;
         }
-        boolean attack = mc.options.keyAttack.isDown();
+        boolean attack = bandageKey(mc).isDown();
         if (!attack) {
             waitRelease = false;
         }
@@ -62,14 +63,27 @@ public final class BandageClient {
         }
     }
 
-    /** С бинтом в руке ЛКМ не бьёт и не ломает блоки. */
+    /** Та кнопка, что назначена на ЛКМ: «ставить», если кнопки поменяны местами, иначе «ломать». */
+    private static KeyMapping bandageKey(Minecraft mc) {
+        return "key.mouse.left".equals(mc.options.keyUse.saveString()) ? mc.options.keyUse : mc.options.keyAttack;
+    }
+
+    /** С бинтом в руке ЛКМ занята перевязкой. */
     private static boolean onInteraction(InputEvent.InteractionKeyMappingTriggered event) {
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (event.isAttack() && player != null && player.getMainHandItem().is(BandageMod.BANDAGE.get())) {
-            event.setSwingHand(false);
-            return true;
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null || !player.getMainHandItem().is(BandageMod.BANDAGE.get())) {
+            return false;
         }
-        return false;
+        KeyMapping key = bandageKey(mc);
+        boolean matches = key == mc.options.keyUse
+                // при полном здоровье сундуки и двери открываются как обычно
+                ? event.isUseItem() && BandageServer.canUse(player)
+                : event.isAttack();
+        if (matches) {
+            event.setSwingHand(false);
+        }
+        return matches;
     }
 
     private static void reset() {
