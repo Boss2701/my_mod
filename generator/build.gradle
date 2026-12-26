@@ -3,7 +3,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '2.0.0'
+version = '3.0.0'
 base.archivesName = 'sintezator-zheleza'
 group = 'ru.boss2701.synth'
 

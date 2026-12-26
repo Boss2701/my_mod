@@ -2,6 +2,8 @@ package ru.boss2701.synth;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -174,6 +177,18 @@ public abstract class MachineBlock extends Block {
         level.setBlock(pos, state.setValue(property, value), Block.UPDATE_CLIENTS);
     }
 
+    /** Четыре нижних блока показывают бур: ON - крутится. */
+    private static void setDrill(Level level, BlockPos origin, Direction front, boolean working) {
+        for (int x = 0; x < 2; x++) {
+            for (int z = 0; z < 2; z++) {
+                BlockPos pos = at(origin, front, x, z, 0);
+                if (level.getBlockState(pos).getValue(ON) != working) {
+                    set(level, pos, ON, working);
+                }
+            }
+        }
+    }
+
     /** Переключение рычага сбрасывает таймер и круг, заряд батареи сохраняется. */
     private static void toggle(Level level, BlockPos origin, Direction front, boolean on) {
         BlockPos screen = at(origin, front, 0, 0, 1);
@@ -185,6 +200,7 @@ public abstract class MachineBlock extends Block {
         set(level, timer, TIME, TOTAL_SECONDS);
         set(level, at(origin, front, 1, 0, 1), ON, on);
         set(level, at(origin, front, 1, 0, 2), LIT, on && powered(level, origin, front));
+        setDrill(level, origin, front, on && powered(level, origin, front));
         level.playSound(null, screen, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6F, on ? 0.7F : 0.5F);
         if (on) {
             level.scheduleTick(screen, SynthMod.SCREEN.get(), 20);
@@ -222,7 +238,16 @@ public abstract class MachineBlock extends Block {
             set(level, pos, STAGE, (TOTAL_SECONDS - left) * 40 / TOTAL_SECONDS);
             set(level, pos, READY, left == 0);
         }
-        set(level, lamp, LIT, left > 0 && powered(level, origin, front));
+        boolean working = left > 0 && powered(level, origin, front);
+        set(level, lamp, LIT, working);
+        setDrill(level, origin, front, working);
+        if (working) {
+            BlockPos beside = at(origin, front, 1, 1, 0);
+            double cx = (origin.getX() + beside.getX()) / 2.0 + 0.5;
+            double cz = (origin.getZ() + beside.getZ()) / 2.0 + 0.5;
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
+                    cx, origin.getY() + 0.1, cz, 20, 0.3, 0.05, 0.3, 0.1);
+        }
         if (left == 0) {
             level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 0.7F, 1.4F);
         } else {
@@ -233,7 +258,7 @@ public abstract class MachineBlock extends Block {
     public static final class Base extends MachineBlock {
         public Base(BlockBehaviour.Properties properties) {
             super(properties);
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false));
         }
 
         @Override
@@ -243,7 +268,7 @@ public abstract class MachineBlock extends Block {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            builder.add(FACING);
+            builder.add(FACING, ON);
         }
 
         @Override
@@ -288,7 +313,7 @@ public abstract class MachineBlock extends Block {
         public Part(BlockBehaviour.Properties properties) {
             super(properties);
             registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
-                    .setValue(X, 0).setValue(Z, 0).setValue(Y, 0));
+                    .setValue(X, 0).setValue(Z, 0).setValue(Y, 0).setValue(ON, false));
         }
 
         @Override
@@ -298,7 +323,7 @@ public abstract class MachineBlock extends Block {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            builder.add(FACING, X, Z, Y);
+            builder.add(FACING, X, Z, Y, ON);
         }
     }
 
