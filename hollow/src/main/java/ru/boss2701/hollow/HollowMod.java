@@ -31,7 +31,7 @@ public final class HollowMod {
                     .build(ENTITIES.key("girl")));
     public static final RegistryObject<EntityType<Monstrum>> MONSTER = ENTITIES.register("monster",
             () -> EntityType.Builder.of(Monstrum::new, MobCategory.MONSTER)
-                    .sized(0.9F, 5.9F).clientTrackingRange(10)
+                    .sized(0.9F, 3.9F).clientTrackingRange(10)
                     .build(ENTITIES.key("monster")));
 
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MODID);

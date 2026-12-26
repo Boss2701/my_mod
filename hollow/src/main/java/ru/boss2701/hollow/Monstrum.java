@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Длинный тонкий монстр. Ранить можно только особым мечом. */
 public class Monstrum extends Monster {
-    /** высота в десятых долях блока: 19..59 */
+    /** высота в десятых долях блока: 19..39 */
     private static final EntityDataAccessor<Integer> HEIGHT =
             SynchedEntityData.defineId(Monstrum.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CHASING =
@@ -32,7 +32,7 @@ public class Monstrum extends Monster {
     /** скорость согнувшись относительно обычной */
     private static final double CROUCH_SPEED = 0.45;
     private static final int LICK_TICKS = 70;
-    private static final int TALL = 59;
+    private static final int TALL = 39;
     private static final int LOW = 19;
 
     private int pause;
@@ -123,20 +123,20 @@ public class Monstrum extends Monster {
         return false;
     }
 
-    /** Сколько свободных блоков над точкой (не больше 6). */
+    /** Сколько свободных блоков над точкой (не больше 4). */
     private int headroom(double x, double z) {
         BlockPos pos = BlockPos.containing(x, getY() + 0.1, z);
         // ступенька впереди - считаем высоту над ней
         if (!level().getBlockState(pos).getCollisionShape(level(), pos).isEmpty()) {
             pos = pos.above();
         }
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 4; i++) {
             BlockPos up = pos.above(i);
             if (!level().getBlockState(up).getCollisionShape(level(), up).isEmpty()) {
                 return i;
             }
         }
-        return 6;
+        return 4;
     }
 
     private void updateHeight(Vec3 to) {
