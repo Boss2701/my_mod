@@ -15,6 +15,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import java.lang.invoke.MethodHandles;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
@@ -88,6 +91,7 @@ public final class SynthMod {
         EntityAttributeCreationEvent.BUS.addListener(
                 (EntityAttributeCreationEvent event) -> event.put(GLIDER.get(), Glider.createAttributes().build()));
         Glider.initEvents();
+        FlashlightLightManager.initEvents();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             TechClient.init();
         }
