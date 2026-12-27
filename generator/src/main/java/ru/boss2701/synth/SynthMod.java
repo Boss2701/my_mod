@@ -78,7 +78,8 @@ public final class SynthMod {
     public static final RegistryObject<Item> SYNTH_ITEM = ITEMS.register("synth",
             () -> new BlockItem(BASE.get(), new Item.Properties().setId(ITEMS.key("synth")).useBlockDescriptionPrefix()));
     public static final RegistryObject<Item> BATTERY = ITEMS.register("battery",
-            () -> new BatteryItem(new Item.Properties().setId(ITEMS.key("battery")).durability(100)));
+            () -> new BatteryItem(new Item.Properties().setId(ITEMS.key("battery")).durability(100)
+                    .component(DataComponents.SWING_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 8))));
     public static final RegistryObject<Item> FLASHLIGHT = ITEMS.register("flashlight",
             () -> new FlashlightItem(new Item.Properties().setId(ITEMS.key("flashlight"))));
 
