@@ -1,4 +1,6 @@
 package ru.boss2701.synth;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -15,6 +17,9 @@ public class BatteryItem extends Item {
   ItemStack flashlight=player.getItemInHand(other);
   if(!flashlight.is(SynthMod.FLASHLIGHT.get())) return InteractionResult.PASS;
   if(FlashlightItem.hasBattery(flashlight)){
+   if(player instanceof ServerPlayer serverPlayer){
+    serverPlayer.sendOverlayMessage(Component.translatable("message.synth.flashlight_battery_already_installed"));
+   }
    return InteractionResult.FAIL;
   }
   if(!level.isClientSide()){
