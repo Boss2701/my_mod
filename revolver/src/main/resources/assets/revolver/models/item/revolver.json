@@ -1,0 +1,119 @@
+{
+  "ambientocclusion": true,
+  "gui_light": "front",
+  "textures": {
+    "metal": "minecraft:block/iron_block",
+    "dark": "minecraft:block/deepslate_tiles",
+    "wood": "minecraft:block/spruce_planks",
+    "brass": "minecraft:block/cut_copper",
+    "grip": "minecraft:block/stripped_dark_oak_log",
+    "particle": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [5, 7, 1], "to": [11, 11, 10],
+      "faces": {
+        "north": {"texture":"#metal"}, "south": {"texture":"#metal"},
+        "east": {"texture":"#metal"}, "west": {"texture":"#metal"},
+        "up": {"texture":"#metal"}, "down": {"texture":"#metal"}
+      }
+    },
+    {
+      "from": [6, 8, 0], "to": [10, 10, 7],
+      "faces": {
+        "north": {"texture":"#dark"}, "south": {"texture":"#dark"},
+        "east": {"texture":"#dark"}, "west": {"texture":"#dark"},
+        "up": {"texture":"#dark"}, "down": {"texture":"#dark"}
+      }
+    },
+    {
+      "from": [7, 8, 0], "to": [9, 10, 5],
+      "faces": {
+        "north": {"texture":"#brass"}, "south": {"texture":"#brass"},
+        "east": {"texture":"#brass"}, "west": {"texture":"#brass"},
+        "up": {"texture":"#brass"}, "down": {"texture":"#brass"}
+      }
+    },
+    {
+      "from": [6, 6, 5], "to": [10, 12, 12],
+      "faces": {
+        "north": {"texture":"#brass"}, "south": {"texture":"#brass"},
+        "east": {"texture":"#metal"}, "west": {"texture":"#metal"},
+        "up": {"texture":"#metal"}, "down": {"texture":"#dark"}
+      }
+    },
+    {
+      "from": [5, 7, 6], "to": [11, 11, 11],
+      "faces": {
+        "north": {"texture":"#dark"}, "south": {"texture":"#dark"},
+        "east": {"texture":"#dark"}, "west": {"texture":"#dark"},
+        "up": {"texture":"#brass"}, "down": {"texture":"#dark"}
+      }
+    },
+    {
+      "from": [7, 4, 10], "to": [9, 6, 13],
+      "faces": {
+        "north": {"texture":"#brass"}, "south": {"texture":"#brass"},
+        "east": {"texture":"#brass"}, "west": {"texture":"#brass"},
+        "up": {"texture":"#brass"}, "down": {"texture":"#brass"}
+      }
+    },
+    {
+      "from": [6, 2, 8], "to": [10, 7, 11],
+      "faces": {
+        "north": {"texture":"#wood"}, "south": {"texture":"#wood"},
+        "east": {"texture":"#grip"}, "west": {"texture":"#grip"},
+        "up": {"texture":"#wood"}, "down": {"texture":"#wood"}
+      }
+    },
+    {
+      "from": [6, 1, 9], "to": [10, 3, 12],
+      "faces": {
+        "north": {"texture":"#grip"}, "south": {"texture":"#grip"},
+        "east": {"texture":"#wood"}, "west": {"texture":"#wood"},
+        "up": {"texture":"#wood"}, "down": {"texture":"#wood"}
+      }
+    },
+    {
+      "from": [7, 10, 11], "to": [9, 12, 13],
+      "faces": {
+        "north": {"texture":"#brass"}, "south": {"texture":"#brass"},
+        "east": {"texture":"#brass"}, "west": {"texture":"#brass"},
+        "up": {"texture":"#brass"}, "down": {"texture":"#brass"}
+      }
+    },
+    {
+      "from": [5, 6, 7], "to": [6, 12, 10],
+      "faces": {
+        "north": {"texture":"#dark"}, "south": {"texture":"#dark"},
+        "east": {"texture":"#brass"}, "west": {"texture":"#dark"},
+        "up": {"texture":"#dark"}, "down": {"texture":"#dark"}
+      }
+    },
+    {
+      "from": [10, 6, 7], "to": [11, 12, 10],
+      "faces": {
+        "north": {"texture":"#dark"}, "south": {"texture":"#dark"},
+        "east": {"texture":"#dark"}, "west": {"texture":"#brass"},
+        "up": {"texture":"#dark"}, "down": {"texture":"#dark"}
+      }
+    },
+    {
+      "from": [6, 5, 6], "to": [10, 6, 10],
+      "faces": {
+        "north": {"texture":"#metal"}, "south": {"texture":"#metal"},
+        "east": {"texture":"#metal"}, "west": {"texture":"#metal"},
+        "up": {"texture":"#metal"}, "down": {"texture":"#metal"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {"rotation":[-15,90,-55],"translation":[0,2,1],"scale":[0.85,0.85,0.85]},
+    "thirdperson_lefthand": {"rotation":[-15,-90,55],"translation":[0,2,1],"scale":[0.85,0.85,0.85]},
+    "firstperson_righthand": {"rotation":[0,-90,20],"translation":[1,3,1.5],"scale":[0.95,0.95,0.95]},
+    "firstperson_lefthand": {"rotation":[0,90,-20],"translation":[1,3,1.5],"scale":[0.95,0.95,0.95]},
+    "gui": {"rotation":[25,225,0],"translation":[0,0,0],"scale":[1.1,1.1,1.1]},
+    "ground": {"rotation":[0,0,0],"translation":[0,2,0],"scale":[0.65,0.65,0.65]},
+    "fixed": {"rotation":[0,180,0],"translation":[0,0,0],"scale":[0.9,0.9,0.9]}
+  }
+}
