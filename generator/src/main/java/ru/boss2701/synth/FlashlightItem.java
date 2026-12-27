@@ -64,6 +64,37 @@ public final class FlashlightItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+
+        // Shift + right click safely removes the installed battery for recharging or replacement.
+        if (player.isShiftKeyDown()) {
+            CompoundTag tag = data(stack);
+            if (!tag.getBooleanOr(INSTALLED, false)) {
+                if (player instanceof ServerPlayer serverPlayer) {
+                    serverPlayer.sendOverlayMessage(Component.translatable("message.synth.flashlight_no_battery"));
+                }
+                return InteractionResult.FAIL;
+            }
+            int remainingCharge = Math.max(0, Math.min(100, tag.getIntOr(CHARGE, 0)));
+            tag.putBoolean(ON, false);
+            tag.putBoolean(INSTALLED, false);
+            tag.remove(CHARGE);
+            save(stack, tag);
+            if (!level.isClientSide()) {
+                ItemStack returnedBattery = new ItemStack(SynthMod.BATTERY.get());
+                returnedBattery.setDamageValue(100 - remainingCharge);
+                if (!player.getInventory().add(returnedBattery)) {
+                    player.drop(returnedBattery, false);
+                }
+                if (player instanceof ServerPlayer serverPlayer) {
+                    serverPlayer.sendOverlayMessage(Component.translatable("message.synth.flashlight_battery_removed"));
+                }
+                level.playSound(null, player.blockPosition(), SoundEvents.IRON_TRAPDOOR_OPEN,
+                        SoundSource.PLAYERS, 0.8F, 1.2F);
+            }
+            player.swing(hand);
+            return InteractionResult.SUCCESS;
+        }
+
         if (!hasBattery(stack)) {
             if (player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.sendOverlayMessage(Component.translatable("message.synth.flashlight_no_battery"));
