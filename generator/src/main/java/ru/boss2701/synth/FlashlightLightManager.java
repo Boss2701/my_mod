@@ -53,14 +53,13 @@ public final class FlashlightLightManager {
             return;
         }
 
-        BlockPos target = findFreePosition(level, player.blockPosition().above());
-        if (target == null) {
-            remove(player.getUUID());
-            return;
-        }
-
         UUID id = player.getUUID();
         ActiveLight previous = ACTIVE_LIGHTS.get(id);
+        BlockPos target = findFreePosition(level, player.blockPosition().above(), previous);
+        if (target == null) {
+            remove(id);
+            return;
+        }
         BlockState desiredState = SynthMod.FLASHLIGHT_LIGHT.get().defaultBlockState()
                 .setValue(BlockStateProperties.POWER, LIGHT_LEVEL);
 
@@ -84,7 +83,7 @@ public final class FlashlightLightManager {
         remove(event.getEntity().getUUID());
     }
 
-    private static BlockPos findFreePosition(ServerLevel level, BlockPos base) {
+    private static BlockPos findFreePosition(ServerLevel level, BlockPos base, ActiveLight previous) {
         int[][] offsets = {
                 {0, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, -1},
                 {1, 0, 0}, {-1, 0, 0}, {0, -1, 0}
@@ -92,7 +91,10 @@ public final class FlashlightLightManager {
 
         for (int[] offset : offsets) {
             BlockPos candidate = base.offset(offset[0], offset[1], offset[2]);
-            if (level.getBlockState(candidate).isAir()) {
+            BlockState state = level.getBlockState(candidate);
+            boolean isOurPreviousLight = previous != null && previous.level() == level
+                    && previous.pos().equals(candidate) && state.is(SynthMod.FLASHLIGHT_LIGHT.get());
+            if (state.isAir() && (!state.is(SynthMod.FLASHLIGHT_LIGHT.get()) || isOurPreviousLight)) {
                 return candidate;
             }
         }
