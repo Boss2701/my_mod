@@ -12,7 +12,7 @@ import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
 import org.lwjgl.glfw.GLFW;
 
-/** Следит за удержанием E, запрещает бег и рисует шкалу лечения. */
+/** Следит за удержанием E, блокирует открытие инвентаря с бинтом и рисует шкалу лечения. */
 public final class BandageClient {
     private static final KeyMapping HEAL_KEY = new KeyMapping(
             "key.bandage.heal",
@@ -21,6 +21,8 @@ public final class BandageClient {
             KeyMapping.Category.MISC
     );
 
+    private static InputConstants.Key savedInventoryKey;
+    private static boolean inventoryKeyBlocked;
     private static int ticks;
     private static boolean active;
     /** После перевязки нужно отпустить E, чтобы начать следующую. */
@@ -37,9 +39,34 @@ public final class BandageClient {
         event.register(HEAL_KEY);
     }
 
+    /**
+     * E по умолчанию открывает инвентарь. Пока бинт в основной руке,
+     * временно отвязываем стандартную клавишу инвентаря, чтобы E запускала лечение.
+     * Пользовательская настройка клавиши восстанавливается после смены предмета.
+     */
+    private static void updateInventoryBinding(Minecraft mc, LocalPlayer player) {
+        boolean holdingBandage = player != null
+                && player.getMainHandItem().is(BandageMod.BANDAGE.get());
+        KeyMapping inventoryKey = mc.options.keyInventory;
+
+        if (holdingBandage && !inventoryKeyBlocked) {
+            savedInventoryKey = InputConstants.getKey(inventoryKey.saveString());
+            inventoryKey.setKey(InputConstants.UNKNOWN);
+            inventoryKeyBlocked = true;
+        } else if (!holdingBandage && inventoryKeyBlocked) {
+            inventoryKey.setKey(savedInventoryKey != null
+                    ? savedInventoryKey
+                    : inventoryKey.getDefaultKey());
+            savedInventoryKey = null;
+            inventoryKeyBlocked = false;
+        }
+    }
+
     private static void onClientTick(TickEvent.ClientTickEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
+        updateInventoryBinding(mc, player);
+
         if (player == null) {
             reset();
             return;
