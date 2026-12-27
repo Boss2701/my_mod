@@ -47,6 +47,12 @@ public final class SynthMod {
     public static final RegistryObject<MachineBlock.Slot> SLOT = BLOCKS.register("slot",
             () -> new MachineBlock.Slot(props("slot").noLootTable()));
 
+    public static final RegistryObject<FlashlightLightBlock> FLASHLIGHT_LIGHT = BLOCKS.register("flashlight_light",
+            () -> new FlashlightLightBlock(BlockBehaviour.Properties.of()
+                    .setId(BLOCKS.key("flashlight_light"))
+                    .replaceable().noCollision().noLootTable().air().noOcclusion()
+                    .lightLevel(state -> state.getValue(BlockStateProperties.POWER))));
+
     public static final RegistryObject<PanelBlock> PANEL = BLOCKS.register("panel",
             () -> new PanelBlock(props("panel")));
     public static final RegistryObject<FieldBlock> FIELD = BLOCKS.register("power_field",
