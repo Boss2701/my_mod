@@ -63,18 +63,14 @@ public final class FlashlightItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!hasBattery(stack)) {
-            if (level.isClientSide()) player.displayClientMessage(
-                    net.minecraft.network.chat.Component.literal("В фонарике нет батареи"), true);
-            return InteractionResult.SUCCESS;
+            return InteractionResult.FAIL;
         }
         CompoundTag tag = data(stack);
         int charge = tag.getIntOr(CHARGE, 0);
         if (charge <= 0) {
             tag.putBoolean(ON, false);
             save(stack, tag);
-            if (level.isClientSide()) player.displayClientMessage(
-                    net.minecraft.network.chat.Component.literal("Батарея разряжена"), true);
-            return InteractionResult.SUCCESS;
+            return InteractionResult.FAIL;
         }
         boolean next = !tag.getBooleanOr(ON, false);
         tag.putBoolean(ON, next);
