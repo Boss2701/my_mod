@@ -1,6 +1,8 @@
 package ru.boss2701.synth;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -63,6 +65,9 @@ public final class FlashlightItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!hasBattery(stack)) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.sendOverlayMessage(Component.translatable("message.synth.flashlight_no_battery"));
+            }
             return InteractionResult.FAIL;
         }
         CompoundTag tag = data(stack);
@@ -70,6 +75,9 @@ public final class FlashlightItem extends Item {
         if (charge <= 0) {
             tag.putBoolean(ON, false);
             save(stack, tag);
+            if (player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.sendOverlayMessage(Component.translatable("message.synth.flashlight_empty"));
+            }
             return InteractionResult.FAIL;
         }
         boolean next = !tag.getBooleanOr(ON, false);
