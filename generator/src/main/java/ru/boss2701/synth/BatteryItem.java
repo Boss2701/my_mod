@@ -15,8 +15,7 @@ public class BatteryItem extends Item {
   ItemStack flashlight=player.getItemInHand(other);
   if(!flashlight.is(SynthMod.FLASHLIGHT.get())) return InteractionResult.PASS;
   if(FlashlightItem.hasBattery(flashlight)){
-   if(level.isClientSide())player.displayClientMessage(net.minecraft.network.chat.Component.literal("В фонарике уже есть батарея"),true);
-   return InteractionResult.SUCCESS;
+   return InteractionResult.FAIL;
   }
   if(!level.isClientSide()){
    FlashlightItem.installBattery(flashlight,charge(battery)); battery.shrink(1);
