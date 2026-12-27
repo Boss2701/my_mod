@@ -70,6 +70,8 @@ public final class SynthMod {
             () -> new BlockItem(BASE.get(), new Item.Properties().setId(ITEMS.key("synth")).useBlockDescriptionPrefix()));
     public static final RegistryObject<Item> BATTERY = ITEMS.register("battery",
             () -> new BatteryItem(new Item.Properties().setId(ITEMS.key("battery")).durability(100)));
+    public static final RegistryObject<Item> FLASHLIGHT = ITEMS.register("flashlight",
+            () -> new FlashlightItem(new Item.Properties().setId(ITEMS.key("flashlight"))));
 
     private static BlockBehaviour.Properties props(String name) {
         return BlockBehaviour.Properties.of()
@@ -96,6 +98,7 @@ public final class SynthMod {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(SYNTH_ITEM.get());
             event.accept(BATTERY.get());
+            event.accept(FLASHLIGHT.get());
             event.accept(PANEL_ITEM.get());
             event.accept(GLIDER_ITEM.get());
             event.accept(HAMMER.get());
