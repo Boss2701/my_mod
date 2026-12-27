@@ -7,6 +7,7 @@
  "block.synth.lamp": "Синтезатор железа",
  "block.synth.slot": "Синтезатор железа",
  "item.synth.battery": "Батарея",
+ "item.synth.flashlight": "Фонарик",
  "message.synth.not_ready": "Железо ещё не готово",
  "message.synth.no_power": "Нет заряда: вставьте батарею сзади",
  "block.synth.panel": "Электрощиток",
