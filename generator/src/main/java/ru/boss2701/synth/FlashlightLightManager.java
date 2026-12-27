@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
@@ -55,7 +56,13 @@ public final class FlashlightLightManager {
 
         UUID id = player.getUUID();
         ActiveLight previous = ACTIVE_LIGHTS.get(id);
-        BlockPos target = findFreePosition(level, player.blockPosition().above(), previous);
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getLookAngle();
+        BlockPos beamOrigin = BlockPos.containing(
+                eye.x + look.x * 1.25,
+                eye.y + look.y * 1.25,
+                eye.z + look.z * 1.25);
+        BlockPos target = findFreePosition(level, beamOrigin, previous);
         if (target == null) {
             remove(id);
             return;
